@@ -9,24 +9,24 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 
 class Configurator
 {
-  private readonly Context $context;
+    private readonly Context $context;
 
-  public function __construct(private readonly EntityRepository $productConfigurationRepository)
-  {
-    $this->context = Context::createDefaultContext();
-  }
+    public function __construct(private readonly EntityRepository $productConfigurationRepository)
+    {
+        $this->context = Context::createCLIContext();
+    }
 
-  public function getContext(): Context
-  {
-    return $this->context;
-  }
+    public function getContext(): Context
+    {
+        return $this->context;
+    }
 
-  public function delete(string $id): void
-  {
-    $this->productConfigurationRepository->delete([
-      [
-          'id' => $id,
-      ]
-    ], $this->getContext());
-  }
+    public function delete(string $id): void
+    {
+        $this->productConfigurationRepository->delete([
+            [
+                'id' => $id,
+            ],
+        ], $this->getContext());
+    }
 }

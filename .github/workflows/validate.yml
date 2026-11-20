@@ -1,0 +1,13 @@
+name: Validate Plugin
+
+# Tiny stub. All validation logic lives centrally in webwirkung-workflows.
+
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  validate:
+    uses: Webwirkung/webwirkung-workflows/.github/workflows/validate-plugin.yml@main
+    secrets: inherit

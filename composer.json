@@ -3,12 +3,15 @@
   "description": "WebwirkungPropertyMerger",
   "type": "shopware-platform-plugin",
   "license": "proprietary",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "authors": [
     {
       "name": "Webwirkung GmbH"
     }
   ],
+  "require": {
+    "shopware/core": "~6.6.1 || ~6.7.0"
+  },
   "autoload": {
     "psr-4": {
       "WebwirkungPropertyMerger\\": "src/"
@@ -20,12 +23,17 @@
       "de-DE": "Webwirkung property merger",
       "en-GB": "Webwirkung property merger"
     },
-    "require": {
-      "shopware/core": "^v6.6"
-    },
     "description": {
-      "de-DE": "Führen Sie Ihre Eigenschaftsfelder einfach zusammen.",
-      "en-GB": "Merge your properties fields easily."
+      "de-DE": "Führt doppelte Eigenschaftsgruppen in Shopware 6 per Konsolenbefehl zusammen: Optionen, Produkteigenschaften und Varianten werden in die Zielgruppe übernommen, die Quellgruppe gelöscht.",
+      "en-GB": "Merges duplicate property groups in Shopware 6 with a console command: options, product properties and variants are moved to the destination group and the source group is deleted."
+    },
+    "manufacturerLink": {
+      "de-DE": "https://webwirkung.ch",
+      "en-GB": "https://webwirkung.ch"
+    },
+    "supportLink": {
+      "de-DE": "https://webwirkung.ch/kontakt",
+      "en-GB": "https://webwirkung.ch/kontakt"
     }
   }
 }

@@ -9,25 +9,25 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 
 class Product
 {
-  private readonly Context $context;
+    private readonly Context $context;
 
-  public function __construct(private readonly EntityRepository $productPropertyRepository)
-  {
-    $this->context = Context::createDefaultContext();
-  }
+    public function __construct(private readonly EntityRepository $productPropertyRepository)
+    {
+        $this->context = Context::createCLIContext();
+    }
 
-  public function getContext(): Context
-  {
-    return $this->context;
-  }
+    public function getContext(): Context
+    {
+        return $this->context;
+    }
 
-  public function delete(string $productId, string $optionId): void
-  {
-    $this->productPropertyRepository->delete([
-      [
-        'productId' => $productId,
-        'optionId' => $optionId,
-      ]
-    ], $this->getContext());
-  }
+    public function delete(string $productId, string $optionId): void
+    {
+        $this->productPropertyRepository->delete([
+            [
+                'productId' => $productId,
+                'optionId' => $optionId,
+            ],
+        ], $this->getContext());
+    }
 }
