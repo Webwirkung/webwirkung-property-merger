@@ -1,0 +1,80 @@
+name: Validate Plugin
+
+# Self-contained copy of Webwirkung/webwirkung-workflows validate-plugin.yml.
+# This repo is public, so it cannot call that private reusable workflow.
+#
+# Checks:
+#   - shopware-cli extension format --dry-run   (php-cs-fixer, prettier, ...)
+#   - shopware-cli extension validate           (metadata, PHPStan, eslint, stylelint, twig)
+#     against the lowest and the highest Shopware version composer.json allows.
+
+on:
+  push:
+    branches:
+      - '**'
+
+# Validation only reads the repo. The plugin's own tool configs run during the checks,
+# so the job token must not be able to write.
+permissions:
+  contents: read
+
+env:
+  PHP_VERSION: '8.3'
+  SHOPWARE_CLI_VERSION: '0.20.0'
+  NODE_VERSION: '22'
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # Node 22: on Node 20 before 20.19 stylelint prints a warning that breaks shopware-cli.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install shopware-cli
+        uses: shopware/shopware-cli-action@v1
+        with:
+          version: ${{ env.SHOPWARE_CLI_VERSION }}
+
+      - name: Check formatting
+        run: shopware-cli extension format . --dry-run --no-interaction --format github
+
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check-against: [lowest, highest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          tools: composer
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install shopware-cli
+        uses: shopware/shopware-cli-action@v1
+        with:
+          version: ${{ env.SHOPWARE_CLI_VERSION }}
+
+      - name: Validate against ${{ matrix.check-against }} Shopware version
+        env:
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+        run: shopware-cli extension validate . --check-against ${{ matrix.check-against }} --no-interaction --format github
